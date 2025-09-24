@@ -9,5 +9,8 @@
 \OCP\Util::addScript('my-nextcloud-app', 'notify-nexttalk');
 // Add test notifications system
 \OCP\Util::addScript('my-nextcloud-app', 'test-notifications');
+// React SmartTalk container UI (disabled)
+// \OCP\Util::addStyle('my-nextcloud-app', 'smarttalk-react.bundle');
+// \OCP\Util::addScript('my-nextcloud-app', 'smarttalk-react.bundle');
 
 

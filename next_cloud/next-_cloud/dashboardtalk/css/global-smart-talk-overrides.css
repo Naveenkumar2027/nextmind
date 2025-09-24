@@ -1,0 +1,159 @@
+/* Glassmorphism overrides for the floating Smart Talk widget (v2) */
+
+#global-smart-talk-widget-v2 .smart-talk-floating-widget-v2 {
+	background: rgba(25, 25, 40, 0.6);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	border-radius: 24px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+#global-smart-talk-widget-v2 .floating-header-v2 {
+	background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+	color: #fff;
+	padding: 16px 20px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	position: relative;
+	overflow: hidden;
+}
+
+#global-smart-talk-widget-v2 .floating-actions-v2 {
+	gap: 8px;
+}
+
+#global-smart-talk-widget-v2 .floating-btn-v2 {
+	background: rgba(255, 255, 255, 0.15);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 12px;
+	color: #fff;
+	width: 36px;
+	height: 36px;
+	font-size: 16px;
+	transition: all 0.3s ease;
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+#global-smart-talk-widget-v2 .floating-btn-v2:hover {
+	background: rgba(255, 255, 255, 0.25);
+	transform: scale(1.1);
+	box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+#global-smart-talk-widget-v2 .conversation-tabs-v2 {
+	background: rgba(255, 255, 255, 0.05);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#global-smart-talk-widget-v2 .tab-btn-v2 {
+	color: rgba(255, 255, 255, 0.7);
+}
+
+#global-smart-talk-widget-v2 .tab-btn-v2.active {
+	background: transparent;
+	color: #fff;
+	border-bottom: 2px solid #ec4899;
+	font-weight: 700;
+}
+
+#global-smart-talk-widget-v2 .tab-btn-v2:hover {
+	background: rgba(255, 255, 255, 0.06);
+	color: #fff;
+}
+
+#global-smart-talk-widget-v2 .floating-messages-v2 {
+	background: rgba(255, 255, 255, 0.02);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+#global-smart-talk-widget-v2 .welcome-msg-v2 {
+	background: rgba(255, 255, 255, 0.05);
+	border-radius: 16px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	color: rgba(255, 255, 255, 0.9);
+}
+
+#global-smart-talk-widget-v2 .welcome-msg-v2 h4 {
+	background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+#global-smart-talk-widget-v2 .welcome-msg-v2 p {
+	color: rgba(255, 255, 255, 0.7);
+}
+
+#global-smart-talk-widget-v2 .quick-action-v2 {
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	border-radius: 24px;
+	padding: 10px 14px;
+	color: #fff;
+	transition: all 0.3s ease;
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+#global-smart-talk-widget-v2 .quick-action-v2:hover {
+	background: rgba(255, 255, 255, 0.15);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+#global-smart-talk-widget-v2 .floating-message-v2.user {
+	background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+	color: #fff;
+}
+
+#global-smart-talk-widget-v2 .floating-message-v2.bot {
+	background: rgba(255, 255, 255, 0.15);
+	color: #fff;
+	border-left: 4px solid #10b981;
+}
+
+#global-smart-talk-widget-v2 .floating-typing-v2 {
+	background: rgba(255, 255, 255, 0.05);
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+#global-smart-talk-widget-v2 #floating-input-v2 {
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	border-radius: 24px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #fff;
+}
+
+#global-smart-talk-widget-v2 #floating-input-v2:focus {
+	border-color: #a855f7;
+	box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3);
+	background: rgba(255, 255, 255, 0.12);
+}
+
+#global-smart-talk-widget-v2 .floating-send-btn-v2 {
+	background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 24px;
+	box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+}
+
+#global-smart-talk-widget-v2 .floating-send-btn-v2:hover {
+	background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+	transform: scale(1.05);
+	box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+#global-smart-talk-widget-v2 .smart-talk-toggle-v2 .toggle-btn-v2 {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+	box-shadow: 0 6px 24px rgba(99, 102, 241, 0.35);
+}
+
