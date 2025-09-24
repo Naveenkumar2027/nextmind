@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTalk Test - Within Nextcloud</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .status {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 SmartTalk Test - Within Nextcloud</h1>
+        
+        <div class="instructions">
+            <h3>⚠️ Important: This test must be run within Nextcloud!</h3>
+            <p>To test properly, you need to:</p>
+            <ol>
+                <li>Go to <a href="http://localhost:8080" target="_blank">http://localhost:8080</a></li>
+                <li>Log in to Nextcloud</li>
+                <li>Open this page from within Nextcloud (copy this HTML content)</li>
+                <li>Or use the browser console on any Nextcloud page</li>
+            </ol>
+        </div>
+        
+        <div id="status" class="status error">
+            Checking SmartTalk system...
+        </div>
+        
+        <h2>Test Controls</h2>
+        <button class="test-button" onclick="testNotification()">Test Notification</button>
+        <button class="test-button" onclick="checkSmartTalk()">Check SmartTalk</button>
+        <button class="test-button" onclick="forcePoll()">Force Poll</button>
+        <button class="test-button" onclick="testTalkAPI()">Test Talk API</button>
+        <button class="test-button" onclick="clearLog()">Clear Log</button>
+        
+        <h2>Debug Log</h2>
+        <div id="log" class="log">
+            <div>Ready to test SmartTalk within Nextcloud...</div>
+        </div>
+        
+        <h2>Console Commands</h2>
+        <p>Open browser console (F12) and try these commands:</p>
+        <pre style="background: #f8f9fa; padding: 10px; border-radius: 4px; font-size: 12px;">
+// Test notification
+SmartTalkNotify.testNotification()
+
+// Force message polling
+SmartTalkNotify.forcePoll()
+
+// Check last seen message IDs
+SmartTalkNotify.getLastSeenIds()
+
+// Check if SmartTalk is loaded
+console.log('SmartTalk loaded:', !!window.SmartTalkNotify)
+        </pre>
+    </div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function updateStatus(type, message) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+        }
+
+        function testNotification() {
+            if (window.SmartTalkNotify) {
+                window.SmartTalkNotify.testNotification();
+                log('✅ Test notification sent via SmartTalk API');
+            } else {
+                log('❌ SmartTalk Notify not available - make sure you are on a Nextcloud page');
+            }
+        }
+
+        function checkSmartTalk() {
+            if (window.SmartTalkNotify) {
+                updateStatus('success', '✅ SmartTalk Notify is loaded and active');
+                log('✅ SmartTalk Notify detected');
+                log('Available methods: ' + Object.keys(window.SmartTalkNotify).join(', '));
+                
+                const lastSeenIds = window.SmartTalkNotify.getLastSeenIds();
+                log('Last seen message IDs: ' + JSON.stringify(lastSeenIds));
+            } else {
+                updateStatus('error', '❌ SmartTalk Notify not detected - not on Nextcloud page');
+                log('❌ SmartTalk Notify not found - make sure you are on a Nextcloud page');
+            }
+        }
+
+        function forcePoll() {
+            if (window.SmartTalkNotify) {
+                window.SmartTalkNotify.forcePoll();
+                log('🔄 Forced polling triggered');
+            } else {
+                log('❌ Cannot force poll - SmartTalk Notify not available');
+            }
+        }
+
+        async function testTalkAPI() {
+            try {
+                log('🔍 Testing Talk API access...');
+                
+                const response = await fetch('/ocs/v2.php/apps/spreed/api/v4/room', {
+                    headers: {
+                        'OCS-APIRequest': 'true',
+                        'Accept': 'application/json',
+                        'requesttoken': getRequestToken()
+                    }
+                });
+                
+                const data = await response.json();
+                const rooms = data?.ocs?.data || [];
+                
+                log(`✅ Talk API accessible, found ${rooms.length} rooms`);
+                
+                if (rooms.length > 0) {
+                    log('Available rooms:');
+                    rooms.forEach(room => {
+                        log(`  - ${room.displayName || room.name} (Token: ${room.token})`);
+                    });
+                } else {
+                    log('No rooms found. Create a room in Nextcloud Talk first.');
+                }
+                
+            } catch (error) {
+                log('❌ Talk API error: ' + error.message);
+                updateStatus('error', '❌ Talk API not accessible - not on Nextcloud page');
+            }
+        }
+
+        function getRequestToken() {
+            return window.OC?.requestToken || 
+                   document.querySelector('meta[name="requesttoken"]')?.content || '';
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '<div>Log cleared...</div>';
+        }
+
+        // Auto-run checks on page load
+        window.addEventListener('load', () => {
+            log('🚀 Test page loaded');
+            setTimeout(() => {
+                checkSmartTalk();
+                testTalkAPI();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

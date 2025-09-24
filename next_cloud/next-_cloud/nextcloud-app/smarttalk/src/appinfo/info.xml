@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<info>
+    <id>smarttalk</id>
+    <name>Smart Talk - AI Chat & Groups</name>
+    <summary>AI-powered chat, groups, and Talk integration</summary>
+    <description>Provides a Smart Talk sidebar widget with AI chatbot, Nextcloud Talk integration, and group conversations, matching the NextMIND experience.</description>
+    <version>1.0.0</version>
+    <licence>AGPL-3.0</licence>
+    <author>Smart Talk Team</author>
+    <namespace>OCA\\DashboardTalk</namespace>
+    <category>integration</category>
+    <category>dashboard</category>
+    <dependencies>
+        <nextcloud min-version="28" max-version="32" />
+        <php min-version="8.1" />
+    </dependencies>
+    <types>
+        <dashboard />
+    </types>
+</info>
+

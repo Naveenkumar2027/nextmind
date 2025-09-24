@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <id>smarttalknotify</id>
+  <name>SmartTalk Notify</name>
+  <summary>Production-ready popup notifications for Talk messages</summary>
+  <description>
+    This app provides real-time popup notifications for Nextcloud Talk messages.
+    Features WebSocket integration, React frontend, cross-tab synchronization,
+    and production-ready performance for 1000+ concurrent users.
+  </description>
+  <version>1.0.0</version>
+  <licence>AGPL</licence>
+  <author>NextMIND Team</author>
+  <namespace>OCA\SmartTalkNotify</namespace>
+  <category>tools</category>
+  <dependencies>
+    <nextcloud min-version="25" max-version="31"/>
+  </dependencies>
+  <types>
+    <filesystem>1</filesystem>
+  </types>
+</info>

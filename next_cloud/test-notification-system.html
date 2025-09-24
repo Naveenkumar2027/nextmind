@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTalk Notification Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .status {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 SmartTalk Notification Test</h1>
+        
+        <div id="status" class="status error">
+            Checking SmartTalk system...
+        </div>
+        
+        <h2>Test Controls</h2>
+        <button class="test-button" onclick="testNotification()">Test Notification</button>
+        <button class="test-button" onclick="checkSystem()">Check System</button>
+        <button class="test-button" onclick="forcePoll()">Force Poll</button>
+        <button class="test-button" onclick="testTalkAPI()">Test Talk API</button>
+        <button class="test-button" onclick="clearLog()">Clear Log</button>
+        
+        <h2>Debug Log</h2>
+        <div id="log" class="log">
+            <div>Ready to test SmartTalk notifications...</div>
+        </div>
+        
+        <h2>Instructions</h2>
+        <ol>
+            <li>Make sure you're logged into Nextcloud at <a href="http://localhost:8080" target="_blank">http://localhost:8080</a></li>
+            <li>Click "Check System" to verify SmartTalk is loaded</li>
+            <li>Click "Test Notification" to see a demo notification</li>
+            <li>Go to Nextcloud Talk and send a message</li>
+            <li>Watch for notifications in the top-right corner</li>
+        </ol>
+    </div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function updateStatus(type, message) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+        }
+
+        function testNotification() {
+            if (window.SmartTalkNotify) {
+                window.SmartTalkNotify.testNotification();
+                log('✅ Test notification sent');
+            } else {
+                log('❌ SmartTalk Notify not available');
+            }
+        }
+
+        function checkSystem() {
+            if (window.SmartTalkNotify) {
+                updateStatus('success', '✅ SmartTalk Notify is loaded and active');
+                log('✅ SmartTalk Notify detected');
+                log('Available methods: ' + Object.keys(window.SmartTalkNotify).join(', '));
+            } else {
+                updateStatus('error', '❌ SmartTalk Notify not detected');
+                log('❌ SmartTalk Notify not found');
+            }
+        }
+
+        function forcePoll() {
+            if (window.SmartTalkNotify) {
+                window.SmartTalkNotify.forcePoll();
+                log('🔄 Forced polling triggered');
+            } else {
+                log('❌ Cannot force poll - SmartTalk Notify not available');
+            }
+        }
+
+        async function testTalkAPI() {
+            try {
+                log('🔍 Testing Talk API access...');
+                
+                const response = await fetch('/ocs/v2.php/apps/spreed/api/v4/room', {
+                    headers: {
+                        'OCS-APIRequest': 'true',
+                        'Accept': 'application/json',
+                        'requesttoken': window.OC?.requestToken || document.querySelector('meta[name="requesttoken"]')?.content || ''
+                    }
+                });
+                
+                const data = await response.json();
+                const rooms = data?.ocs?.data || [];
+                
+                log(`✅ Talk API accessible, found ${rooms.length} rooms`);
+                
+                if (rooms.length > 0) {
+                    log('Available rooms:');
+                    rooms.forEach(room => {
+                        log(`  - ${room.displayName || room.name} (Token: ${room.token})`);
+                    });
+                } else {
+                    log('No rooms found. Create a room in Nextcloud Talk first.');
+                }
+                
+            } catch (error) {
+                log('❌ Talk API error: ' + error.message);
+            }
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '<div>Log cleared...</div>';
+        }
+
+        // Auto-check on page load
+        window.addEventListener('load', () => {
+            log('🚀 Test page loaded');
+            setTimeout(() => {
+                checkSystem();
+                testTalkAPI();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

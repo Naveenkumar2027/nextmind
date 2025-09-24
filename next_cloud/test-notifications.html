@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTalk Notification Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .status {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .status.connected {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.disconnected {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 SmartTalk Notification System Test</h1>
+        
+        <div id="status" class="status disconnected">
+            WebSocket: Disconnected
+        </div>
+        
+        <h2>Test Controls</h2>
+        <button class="test-button" onclick="testNotification()">Send Test Notification</button>
+        <button class="test-button" onclick="connectWebSocket()">Connect WebSocket</button>
+        <button class="test-button" onclick="disconnectWebSocket()">Disconnect</button>
+        <button class="test-button" onclick="clearLog()">Clear Log</button>
+        
+        <h2>System Status</h2>
+        <div id="log" class="log">
+            <div>Ready to test notifications...</div>
+        </div>
+        
+        <h2>Instructions</h2>
+        <ol>
+            <li>Click "Connect WebSocket" to establish connection</li>
+            <li>Click "Send Test Notification" to trigger a popup</li>
+            <li>Check if notification appears in top-right corner</li>
+            <li>Allow browser notifications when prompted</li>
+        </ol>
+    </div>
+
+    <script>
+        let ws = null;
+        let notificationCount = 0;
+
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function updateStatus(connected) {
+            const statusDiv = document.getElementById('status');
+            if (connected) {
+                statusDiv.className = 'status connected';
+                statusDiv.textContent = 'WebSocket: Connected';
+            } else {
+                statusDiv.className = 'status disconnected';
+                statusDiv.textContent = 'WebSocket: Disconnected';
+            }
+        }
+
+        function connectWebSocket() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                log('WebSocket already connected');
+                return;
+            }
+
+            try {
+                ws = new WebSocket('ws://localhost:3001');
+                
+                ws.onopen = () => {
+                    log('WebSocket connected successfully');
+                    updateStatus(true);
+                    
+                    // Authenticate
+                    ws.send(JSON.stringify({
+                        type: 'auth',
+                        token: 'test-token',
+                        userId: 'test-user'
+                    }));
+                };
+
+                ws.onmessage = (event) => {
+                    const data = JSON.parse(event.data);
+                    log(`Received: ${JSON.stringify(data)}`);
+                    
+                    if (data.type === 'new_message') {
+                        showNotification(data.message);
+                    }
+                };
+
+                ws.onclose = () => {
+                    log('WebSocket disconnected');
+                    updateStatus(false);
+                };
+
+                ws.onerror = (error) => {
+                    log(`WebSocket error: ${error}`);
+                    updateStatus(false);
+                };
+
+            } catch (error) {
+                log(`Failed to connect: ${error.message}`);
+                updateStatus(false);
+            }
+        }
+
+        function disconnectWebSocket() {
+            if (ws) {
+                ws.close();
+                ws = null;
+                updateStatus(false);
+                log('WebSocket disconnected manually');
+            }
+        }
+
+        function testNotification() {
+            notificationCount++;
+            const notification = {
+                id: `test-${notificationCount}-${Date.now()}`,
+                sender: 'Test User',
+                content: `This is test notification #${notificationCount}. Click to view in Talk!`,
+                timestamp: Date.now(),
+                roomToken: 'test-room',
+                roomName: 'Test Room'
+            };
+
+            showNotification(notification);
+            log(`Sent test notification #${notificationCount}`);
+        }
+
+        function showNotification(notification) {
+            // Create notification element
+            const notificationEl = document.createElement('div');
+            notificationEl.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 16px 20px;
+                margin-bottom: 12px;
+                border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                max-width: 380px;
+                min-width: 300px;
+                cursor: pointer;
+                transform: translateX(100%);
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 100000;
+            `;
+
+            const timeAgo = formatTimeAgo(notification.timestamp);
+            const contentSnippet = notification.content.length > 50 ? 
+                notification.content.substring(0, 50) + '...' : notification.content;
+
+            notificationEl.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 8px; height: 8px; background: #4ade80; border-radius: 50%;"></div>
+                        <span style="font-weight: 600; font-size: 14px;">${notification.sender}</span>
+                    </div>
+                    <span style="font-size: 12px; color: #cbd5e1;">${timeAgo}</span>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <p style="font-size: 13px; line-height: 1.4; margin: 0;">${contentSnippet}</p>
+                    <p style="font-size: 11px; color: #cbd5e1; margin: 4px 0 0 0;">in ${notification.roomName}</p>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        background: rgba(255, 255, 255, 0.2);
+                        border: none;
+                        color: white;
+                        padding: 6px 12px;
+                        border-radius: 6px;
+                        font-size: 12px;
+                        cursor: pointer;
+                    ">Dismiss</button>
+                </div>
+            `;
+
+            // Add click handler
+            notificationEl.addEventListener('click', () => {
+                log(`Clicked notification: ${notification.id}`);
+                notificationEl.remove();
+            });
+
+            document.body.appendChild(notificationEl);
+
+            // Trigger animation
+            requestAnimationFrame(() => {
+                notificationEl.style.transform = 'translateX(0)';
+            });
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notificationEl.parentNode) {
+                    notificationEl.style.transform = 'translateX(100%)';
+                    setTimeout(() => {
+                        if (notificationEl.parentNode) {
+                            notificationEl.remove();
+                        }
+                    }, 300);
+                }
+            }, 5000);
+
+            // Show native notification
+            if ('Notification' in window) {
+                if (Notification.permission === 'default') {
+                    Notification.requestPermission();
+                }
+                if (Notification.permission === 'granted') {
+                    new Notification(`${notification.sender} in ${notification.roomName}`, {
+                        body: contentSnippet,
+                        icon: '/favicon.ico'
+                    });
+                }
+            }
+        }
+
+        function formatTimeAgo(timestamp) {
+            const now = Date.now();
+            const diff = now - timestamp;
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+
+            if (minutes < 1) return 'now';
+            if (minutes < 60) return `${minutes}m ago`;
+            if (hours < 24) return `${hours}h ago`;
+            return `${days}d ago`;
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '<div>Log cleared...</div>';
+        }
+
+        // Auto-connect on page load
+        window.addEventListener('load', () => {
+            log('Page loaded, ready to test');
+            connectWebSocket();
+        });
+    </script>
+</body>
+</html>
