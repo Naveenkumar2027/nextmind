@@ -5,7 +5,10 @@
 
 class SmartTalkAPI {
     constructor() {
-        this.baseUrl = window.location.origin + '/index.php/apps/dashboardtalk/api';
+        const basePath = (window.OC && typeof window.OC.generateUrl === 'function')
+            ? window.OC.generateUrl('/apps/dashboardtalk/api')
+            : '/index.php/apps/dashboardtalk/api';
+        this.baseUrl = basePath;
         this.currentConversation = 'general';
     }
 
@@ -24,7 +27,7 @@ class SmartTalkAPI {
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                return { success: false, status: response.status };
             }
 
             const data = await response.json();
@@ -52,7 +55,7 @@ class SmartTalkAPI {
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                return { messages: [], status: response.status };
             }
 
             const data = await response.json();
@@ -81,7 +84,7 @@ class SmartTalkAPI {
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                return { success: false, status: response.status };
             }
 
             const data = await response.json();
@@ -105,7 +108,7 @@ class SmartTalkAPI {
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                return { groups: [], status: response.status };
             }
 
             const data = await response.json();

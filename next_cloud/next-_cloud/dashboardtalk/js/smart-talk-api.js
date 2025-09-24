@@ -5,7 +5,10 @@
 
 class SmartTalkAPI {
     constructor() {
-        this.baseUrl = window.location.origin + '/index.php/apps/dashboardtalk/api';
+        const basePath = (window.OC && typeof window.OC.generateUrl === 'function')
+            ? window.OC.generateUrl('/apps/dashboardtalk/api')
+            : '/index.php/apps/dashboardtalk/api';
+        this.baseUrl = basePath;
         this.currentConversation = 'general';
     }
 
@@ -24,13 +27,12 @@ class SmartTalkAPI {
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                return { success: false, status: response.status };
             }
 
             const data = await response.json();
             return data;
         } catch (error) {
-            console.error('Error sending message:', error);
             return {
                 success: false,
                 error: 'Failed to send message. Please try again.'
@@ -52,13 +54,12 @@ class SmartTalkAPI {
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                return { messages: [], status: response.status };
             }
 
             const data = await response.json();
             return data;
         } catch (error) {
-            console.error('Error fetching messages:', error);
             return {
                 messages: [],
                 error: 'Failed to load messages. Please try again.'
@@ -81,13 +82,12 @@ class SmartTalkAPI {
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                return { success: false, status: response.status };
             }
 
             const data = await response.json();
             return data;
         } catch (error) {
-            console.error('Error creating group:', error);
             return {
                 success: false,
                 error: 'Failed to create group. Please try again.'
@@ -105,13 +105,12 @@ class SmartTalkAPI {
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                return { groups: [], status: response.status };
             }
 
             const data = await response.json();
             return data;
         } catch (error) {
-            console.error('Error fetching groups:', error);
             return {
                 groups: [],
                 error: 'Failed to load groups. Please try again.'

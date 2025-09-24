@@ -577,9 +577,12 @@ export default {
 
 <style>
 .talk-widget {
-  background: var(--color-background-plain);
-  border-radius: var(--border-radius);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: rgba(25, 25, 40, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
   overflow: hidden;
   position: relative;
 }
@@ -588,62 +591,88 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
   color: white;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.talk-widget__header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
 }
 
 .talk-widget__title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: white;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
 }
 
 .online-indicator {
-  background: rgba(255, 255, 255, 0.2);
-  padding: 2px 8px;
-  border-radius: 12px;
+  background: #10b981;
+  padding: 4px 10px;
+  border-radius: 16px;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 1;
 }
 
 .talk-widget__actions {
   display: flex;
   gap: 8px;
+  position: relative;
+  z-index: 1;
 }
 
 .talk-widget__refresh,
 .talk-widget__new-group,
 .talk-widget__bot-toggle {
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
-  padding: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px;
   cursor: pointer;
-  border-radius: var(--border-radius);
+  border-radius: 12px;
   color: white;
-  transition: all 0.2s ease;
-  width: 32px;
-  height: 32px;
+  transition: all 0.3s ease;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .talk-widget__bot-toggle.active {
-  background: rgba(76, 175, 80, 0.8);
-  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+  background: #10b981;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.7);
+  border-color: rgba(16, 185, 129, 0.5);
 }
 
 .talk-widget__refresh:hover,
 .talk-widget__new-group:hover,
 .talk-widget__bot-toggle:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .talk-widget__refresh:disabled {
@@ -788,18 +817,25 @@ export default {
 .talk-widget__content {
   max-height: 500px;
   overflow-y: auto;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .talk-widget__loading,
 .talk-widget__error,
 .talk-widget__empty {
-  padding: 20px;
+  padding: 32px 24px;
   text-align: center;
-  color: var(--color-text-lighter);
+  color: rgba(255, 255, 255, 0.8);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  margin: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .talk-widget__error {
@@ -828,20 +864,34 @@ export default {
 
 .talk-widget__message {
   padding: 16px;
-  border-radius: var(--border-radius);
+  border-radius: 16px;
   margin-bottom: 12px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  border: 1px solid transparent;
-  background: var(--color-background-plain);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   position: relative;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .talk-widget__message:hover {
-  background: var(--color-background-hover);
-  border-color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #a855f7;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .talk-widget__message-header {
@@ -857,7 +907,7 @@ export default {
 
 .talk-widget__conversation-name {
   font-weight: 600;
-  color: var(--color-primary);
+  color: #a855f7;
   font-size: 14px;
   display: flex;
   align-items: center;
@@ -865,12 +915,13 @@ export default {
 }
 
 .group-badge {
-  background: var(--color-primary);
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
   color: white;
-  padding: 2px 6px;
-  border-radius: 10px;
+  padding: 3px 8px;
+  border-radius: 12px;
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
 }
 
 .participants-status {
@@ -901,14 +952,14 @@ export default {
 
 .talk-widget__message-time {
   font-size: 11px;
-  color: var(--color-text-lighter);
+  color: rgba(255, 255, 255, 0.6);
   white-space: nowrap;
 }
 
 .talk-widget__message-content {
   font-size: 13px;
   line-height: 1.4;
-  color: var(--color-text);
+  color: rgba(255, 255, 255, 0.9);
   word-wrap: break-word;
 }
 
@@ -968,62 +1019,73 @@ export default {
 }
 
 .action-btn {
-  background: var(--color-background-hover);
-  border: 1px solid var(--color-border);
-  padding: 4px 8px;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 6px 10px;
+  border-radius: 16px;
   cursor: pointer;
   font-size: 12px;
-  transition: all 0.2s ease;
-  color: var(--color-text);
+  transition: all 0.3s ease;
+  color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .action-btn:hover {
-  background: var(--color-primary);
+  background: #a855f7;
   color: white;
   transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+  border-color: rgba(168, 85, 247, 0.5);
 }
 
 .call-btn {
-  background: #4CAF50;
+  background: #10b981;
   color: white;
-  border-color: #4CAF50;
+  border-color: #10b981;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
 }
 
 .call-btn:hover {
-  background: #45a049;
+  background: #059669;
   transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.5);
 }
 
 .talk-widget__footer {
-  padding: 12px 16px;
-  background: var(--color-background-hover);
-  border-top: 1px solid var(--color-border);
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
-  gap: 8px;
+  gap: 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .talk-widget__compose {
   flex: 1;
-  background: var(--color-primary);
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
   color: white;
-  border: none;
-  padding: 10px 12px;
-  border-radius: var(--border-radius);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 16px;
+  border-radius: 16px;
   cursor: pointer;
   font-size: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-  font-weight: 500;
+  gap: 8px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
 }
 
 .talk-widget__compose:hover {
-  background: var(--color-primary-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
 }
 
 .talk-widget__compose:active {
@@ -1083,39 +1145,69 @@ export default {
 /* Chatbot Styles */
 .bot-quick-questions {
   margin-top: 20px;
-  padding: 16px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: var(--border-radius);
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
   color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .bot-quick-questions h4 {
-  margin: 0 0 12px 0;
-  font-size: 16px;
-  font-weight: 600;
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
 }
 
 .quick-questions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .quick-question-btn {
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
-  padding: 8px 12px;
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 12px 16px;
+  border-radius: 24px;
   color: white;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: left;
+  transition: all 0.3s ease;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-question-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.quick-question-btn:hover::before {
+  left: 100%;
 }
 
 .quick-question-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .bot-typing {
@@ -1164,9 +1256,11 @@ export default {
 }
 
 .chatbot-input-area {
-  background: var(--color-background-hover);
-  border-top: 1px solid var(--color-border);
-  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .input-container {
@@ -1177,19 +1271,26 @@ export default {
 
 .chatbot-input {
   flex: 1;
-  padding: 10px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  background: var(--color-background-plain);
-  color: var(--color-text);
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
   font-size: 14px;
   outline: none;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.chatbot-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .chatbot-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.2);
+  border-color: #a855f7;
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .chatbot-input:disabled {
@@ -1198,20 +1299,24 @@ export default {
 }
 
 .send-btn {
-  background: var(--color-primary);
-  border: none;
-  padding: 10px 16px;
-  border-radius: 20px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 16px;
+  border-radius: 24px;
   color: white;
   cursor: pointer;
   font-size: 16px;
-  transition: all 0.2s ease;
-  min-width: 44px;
+  transition: all 0.3s ease;
+  min-width: 48px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
 }
 
 .send-btn:hover:not(:disabled) {
-  background: var(--color-primary-hover);
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
   transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
 }
 
 .send-btn:disabled {
@@ -1263,13 +1368,16 @@ export default {
 
 /* Bot message styling */
 .talk-widget__message.is-bot {
-  background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
-  border-left: 4px solid #4CAF50;
+  background: rgba(255, 255, 255, 0.15);
+  border-left: 4px solid #10b981;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .talk-widget__message.is-bot .sender-avatar {
-  background: #4CAF50;
+  background: #10b981;
   font-size: 12px;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
 }
 
 /* Dark mode support */

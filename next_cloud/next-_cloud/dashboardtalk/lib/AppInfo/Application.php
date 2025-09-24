@@ -9,10 +9,10 @@ use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCA\DashboardTalk\Dashboard\DashboardProvider;
 use OCP\IDBConnection;
 use OCP\Migration\IRepairStep;
-use OCA\DashboardTalk\Migration\Version000000Date20240913000000;
-use OCA\DashboardTalk\Migration\Version000001Date20240913000001;
+// Migration imports removed
 
 class Application extends App implements IBootstrap {
     public const APP_ID = 'dashboardtalk';
@@ -22,12 +22,10 @@ class Application extends App implements IBootstrap {
     }
 
     public function register(IRegistrationContext $context): void {
-        // Register routes
+        // Register routes (if any)
         Routes::register($context->getRouteContainer());
-        
-        // Register repair steps
-        $context->registerRepairStep(Version000000Date20240913000000::class);
-        $context->registerRepairStep(Version000001Date20240913000001::class);
+
+        // Register repair steps - removed for now to avoid migration issues
     }
 
     public function boot(IBootContext $context): void {
@@ -39,26 +37,16 @@ class Application extends App implements IBootstrap {
     }
 
     private function addGlobalScript(): void {
-        \OCP\Util::addScript(self::APP_ID, 'smart-talk-simple');
+        // Load only Smart Talk scripts (floating widget + integrated)
+        \OCP\Util::addScript(self::APP_ID, 'smart-talk-integrated');
+        \OCP\Util::addScript(self::APP_ID, 'global-smart-talk-v2');
+        // Do not inject dashboard-only widget here anymore
+        // Load floating widget glassmorphism overrides
+        \OCP\Util::addStyle(self::APP_ID, 'global-smart-talk-overrides');
     }
 
     private function runMigrations(): void {
-        $connection = $this->getContainer()->get(IDBConnection::class);
-        
-        // Run Smart Talk migration
-        $migration1 = new Version000000Date20240913000000($connection);
-        $migration1->run(new class implements \OCP\Migration\IOutput {
-            public function info($message) { error_log($message); }
-            public function warning($message) { error_log($message); }
-            public function error($message) { error_log($message); }
-        });
-        
-        // Run Nextcloud Talk integration migration
-        $migration2 = new Version000001Date20240913000001($connection);
-        $migration2->run(new class implements \OCP\Migration\IOutput {
-            public function info($message) { error_log($message); }
-            public function warning($message) { error_log($message); }
-            public function error($message) { error_log($message); }
-        });
+        // Migrations removed for now to avoid issues
+        // Database tables will be created when needed
     }
 }

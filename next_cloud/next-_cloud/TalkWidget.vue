@@ -1,4 +1,4 @@
-<template>
+image.png<template>
   <div class="chat-widget">
     <!-- 🌟 Super Simple Header -->
     <div class="chat-header">

@@ -80,6 +80,7 @@ class DashboardProvider implements IWidgetManager {
 	}
 
 	public function getScript(IWidget $widget): string {
-		return 'dashboardtalk-dashboard';
+		// Load a dedicated dashboard launcher that ensures Smart Talk is available
+		return 'ai-team-chat-launcher';
 	}
 }

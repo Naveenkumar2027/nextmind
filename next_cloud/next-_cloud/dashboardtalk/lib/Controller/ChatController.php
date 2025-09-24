@@ -29,6 +29,10 @@ class ChatController extends Controller {
     /**
      * Send a message
      */
+    /**
+     * @NoAdminRequired
+     * @NoCSRFRequired
+     */
     public function sendMessage() {
         $user = $this->userSession->getUser();
         if (!$user) {
@@ -93,6 +97,10 @@ class ChatController extends Controller {
     /**
      * Get messages for a conversation
      */
+    /**
+     * @NoAdminRequired
+     * @NoCSRFRequired
+     */
     public function getMessages() {
         $user = $this->userSession->getUser();
         if (!$user) {
@@ -133,6 +141,10 @@ class ChatController extends Controller {
     /**
      * Create a new group
      */
+    /**
+     * @NoAdminRequired
+     * @NoCSRFRequired
+     */
     public function createGroup() {
         $user = $this->userSession->getUser();
         if (!$user) {
@@ -170,6 +182,10 @@ class ChatController extends Controller {
 
     /**
      * Get user's groups
+     */
+    /**
+     * @NoAdminRequired
+     * @NoCSRFRequired
      */
     public function getGroups() {
         $user = $this->userSession->getUser();
